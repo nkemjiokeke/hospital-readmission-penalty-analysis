@@ -144,7 +144,7 @@ table Readmissions
 		mode: import
 		source =
 				let
-				  Source = Csv.Document(File.Contents("C:\Users\nkemj\projects\hospital-readmission-penalty-analysis\data\raw\FY_2026_Hospital_Readmissions_Reduction_Program_Hospital.csv"), [Delimiter = ",", Columns = 12, QuoteStyle = QuoteStyle.None]),
+				  Source = Csv.Document(File.Contents(ProjectFolder & "data\raw\FY_2026_Hospital_Readmissions_Reduction_Program_Hospital.csv"), [Delimiter = ",", Columns = 12, QuoteStyle = QuoteStyle.None]),
 				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Facility Name", type text}, {"Facility ID", type text}, {"State", type text}, {"Measure Name", type text}, {"Number of Discharges", type text}, {"Footnote", Int64.Type}, {"Excess Readmission Ratio", type text}, {"Predicted Readmission Rate", type text}, {"Expected Readmission Rate", type text}, {"Number of Readmissions", type text}, {"Start Date", type date}, {"End Date", type date}}, "en-US"),
 				  #"Replaced value" = Table.ReplaceValue(#"Changed column type", "N/A", null, Replacer.ReplaceValue, {"Number of Discharges"}),

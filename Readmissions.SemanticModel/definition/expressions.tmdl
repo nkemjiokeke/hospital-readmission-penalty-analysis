@@ -1,0 +1,10 @@
+/// This is the folder where the project is downloaded into 
+expression ProjectFolder =
+		let
+		    Source = "C:\Users\nkemj\projects\hospital-readmission-penalty-analysis\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+		in
+		    Source
+	lineageTag: 38a2e59a-d1fb-42e3-bddf-a62c1d83de6a
+
+	annotation PBI_ResultType = Text
+
