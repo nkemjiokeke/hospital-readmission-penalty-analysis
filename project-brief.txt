@@ -1,0 +1,26 @@
+Project Brief: Medicare Hospital Readmissions
+Purpose
+Medicare cuts payments to hospitals when too many patients return within 30 days of going home. I am analyzing public CMS data to show which conditions drive the penalties, which hospitals are penalized, and how much they lose.
+
+Risks and Tradeoffs. 
+Hospitals can lose up to 3% of their Medicare base inpatient payments each year. That adds up to large sums across the country. The answer helps three groups:
+
+1. Hospital leaders can decide which conditions to target with better discharge and follow-up care.
+
+2. Policy analysts  who can judge whether the penalties fall unevenly across hospitals.(as there have already been drawbacks from critics who believe that these penalties do not match hospitals where majority are low earners or are prone to constant hospital visits)
+
+3. Patients and researchers can compare hospitals.
+
+How the penalty works
+CMS gives each hospital an excess readmission ratio for each tracked condition. The ratio compares the hospital's readmission rate with the rate expected for an average hospital with similar patients. Since FY 2019, CMS decides the penalty by comparing each hospital's ratio with the median ratio of its peer group, which is made up of hospitals with a similar share of patients covered by both Medicare and Medicaid. A condition counts toward the penalty only if the hospital's ratio is above its peer group's median and the hospital had at least 25 eligible discharges for that condition. The total reduction is capped at 3% and applies to all of the hospital's Medicare fee-for-service base operating payments for the year.
+
+Expected Outputs: 
+from my analysis, I am expecting to get : 
+
+1. A ranked list of the hospitals with the largest payment reductions to determine at-risk hospitals. 
+
+2. A chart of excess readmission ratios by condition to determine which conditions provide the most readmissions and understand if there needs to be better care to prevent readmissions. 
+3. An estimated total dollar figure for the penalties to understand the loss hospitals are getting. .
+
+Data and year
+I am using fiscal year 2026. The readmission ratios come from the FY 2026 Hospital Readmissions Reduction Program file in the CMS Provider Data Catalog. Each hospital's actual payment reduction comes from the FY 2026 payment adjustment factors that CMS published with its inpatient payment rule for that year. In FY 2027, CMS began including Medicare Advantage patients in the measures, so FY 2026 and FY 2027 results should not be compared directly.

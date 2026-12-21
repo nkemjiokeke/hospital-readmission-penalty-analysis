@@ -1,0 +1,213 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "690176678000c5823369",
+  "position": {
+    "x": 117.77777777777777,
+    "y": 0,
+    "z": 0,
+    "height": 397.77777777777777,
+    "width": 774.44444444444446,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Condition"
+                    }
+                  },
+                  "Property": "Condition"
+                }
+              },
+              "queryRef": "Condition.Condition",
+              "nativeQueryRef": "Condition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readmissions"
+                    }
+                  },
+                  "Property": "Scored Results"
+                }
+              },
+              "queryRef": "Readmissions.Scored Results",
+              "nativeQueryRef": "Scored Results"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readmissions"
+                    }
+                  },
+                  "Property": "Worse Than Expected"
+                }
+              },
+              "queryRef": "Readmissions.Worse than expected",
+              "nativeQueryRef": "Worse Than Expected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readmissions"
+                    }
+                  },
+                  "Property": "% Worse Than Expected"
+                }
+              },
+              "queryRef": "Readmissions.% Worse Than Expected",
+              "nativeQueryRef": "% Worse Than Expected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readmissions"
+                    }
+                  },
+                  "Property": "Average Ratio"
+                }
+              },
+              "queryRef": "Readmissions.Average Ratio",
+              "nativeQueryRef": "Average Ratio"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "63356bc7213b9ae38752",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Condition"
+              }
+            },
+            "Property": "Condition"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e4fa6f6607ae70890e18",
+        "field": {
+          "Arithmetic": {
+            "Left": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Readmissions"
+                      }
+                    },
+                    "Property": "Facility ID"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "Right": {
+              "ScopedEval": {
+                "Expression": {
+                  "Aggregation": {
+                    "Expression": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Readmissions"
+                          }
+                        },
+                        "Property": "Facility ID"
+                      }
+                    },
+                    "Function": 2
+                  }
+                },
+                "Scope": []
+              }
+            },
+            "Operator": 3
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "dcff6c10e354c83ebcae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Readmissions"
+              }
+            },
+            "Property": "Scored Results"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "302710a0b1e88d10e9da",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Readmissions"
+              }
+            },
+            "Property": "Worse Than Expected"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7116e3ec7a090773060b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Readmissions"
+              }
+            },
+            "Property": "% Worse Than Expected"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a14bb37db463a0d66b63",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Readmissions"
+              }
+            },
+            "Property": "Average Ratio"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

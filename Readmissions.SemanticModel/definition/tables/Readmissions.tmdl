@@ -1,0 +1,163 @@
+table Readmissions
+	lineageTag: 48c13956-a633-416e-9d75-809ee9859ab9
+
+	measure 'Scored Results' = COUNT(Readmissions[Excess Readmission Ratio])
+		formatString: #,0
+		lineageTag: cee8297c-0760-4776-a6be-5cc05c4ba703
+
+	measure 'Worse Than Expected' = CALCULATE([Scored Results], Readmissions[Excess Readmission Ratio] > 1 )
+		formatString: #,0
+		lineageTag: 8d63df0e-3fde-4d36-a144-d24b956a080e
+
+	measure '% Worse Than Expected' = DIVIDE([Worse Than Expected],[Scored Results])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 740ae2ad-23b6-4992-b624-c1e583993879
+
+	measure 'Average Ratio' = AVERAGE(Readmissions[Excess Readmission Ratio])
+		formatString: 0.0000
+		lineageTag: 2bdad3da-d4cf-46b7-8f91-10abc916f717
+
+	column 'Facility Name'
+		dataType: string
+		isHidden
+		lineageTag: 2b30bcc9-48d3-4c4a-914a-ce2afaea23c5
+		summarizeBy: none
+		sourceColumn: Facility Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Facility ID'
+		dataType: string
+		isHidden
+		lineageTag: f9de2720-2525-45fe-879a-334e17bc0694
+		summarizeBy: none
+		sourceColumn: Facility ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		isHidden
+		lineageTag: ba1e5a24-49a6-48a2-818b-245251948c39
+		summarizeBy: none
+		sourceColumn: State
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure Name'
+		dataType: string
+		isHidden
+		lineageTag: 3415c64b-3b30-46b9-8854-09e2db2c7224
+		summarizeBy: none
+		sourceColumn: Measure Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Discharges'
+		dataType: int64
+		formatString: 0
+		lineageTag: c33c8f87-cc69-40eb-ba3a-7d6f8db5a9e4
+		summarizeBy: sum
+		sourceColumn: Number of Discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column Footnote
+		dataType: int64
+		formatString: 0
+		lineageTag: 48b2db0f-4886-4a51-976a-7955fdf7a57c
+		summarizeBy: sum
+		sourceColumn: Footnote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Excess Readmission Ratio'
+		dataType: double
+		lineageTag: f8263129-794b-4677-b147-1cb03cb9a0bc
+		summarizeBy: sum
+		sourceColumn: Excess Readmission Ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Predicted Readmission Rate'
+		dataType: double
+		lineageTag: 67d0d1d3-fe8b-464c-963e-234d3406bc80
+		summarizeBy: sum
+		sourceColumn: Predicted Readmission Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Expected Readmission Rate'
+		dataType: double
+		lineageTag: 19a5f185-d164-4788-88c6-a0fd4ca07b00
+		summarizeBy: sum
+		sourceColumn: Expected Readmission Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Number of Readmissions'
+		dataType: int64
+		formatString: 0
+		lineageTag: c5b50560-bb19-462c-957f-d680ec128df4
+		summarizeBy: sum
+		sourceColumn: Number of Readmissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c7111fe2-f05a-49d3-8850-7ae7ea522fc1
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8c1f013e-539c-4705-b90e-595c9f7cac0d
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Readmissions = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\nkemj\projects\hospital-readmission-penalty-analysis\data\raw\FY_2026_Hospital_Readmissions_Reduction_Program_Hospital.csv"), [Delimiter = ",", Columns = 12, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Facility Name", type text}, {"Facility ID", type text}, {"State", type text}, {"Measure Name", type text}, {"Number of Discharges", type text}, {"Footnote", Int64.Type}, {"Excess Readmission Ratio", type text}, {"Predicted Readmission Rate", type text}, {"Expected Readmission Rate", type text}, {"Number of Readmissions", type text}, {"Start Date", type date}, {"End Date", type date}}, "en-US"),
+				  #"Replaced value" = Table.ReplaceValue(#"Changed column type", "N/A", null, Replacer.ReplaceValue, {"Number of Discharges"}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Replaced value", {{"Number of Discharges", Int64.Type}}),
+				  #"Replaced value 1" = Table.ReplaceValue(#"Changed column type 1", "Too Few to Report", null, Replacer.ReplaceValue, {"Number of Readmissions"}),
+				  #"Replaced value 2" = Table.ReplaceValue(#"Replaced value 1", "N/A", null, Replacer.ReplaceValue, {"Number of Readmissions"}),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Replaced value 2", {{"Number of Readmissions", Int64.Type}}),
+				  #"Replaced value 3" = Table.ReplaceValue(#"Changed column type 2", "N/A", null, Replacer.ReplaceValue, {"Excess Readmission Ratio"}),
+				  #"Replaced value 4" = Table.ReplaceValue(#"Replaced value 3", "N/A", null, Replacer.ReplaceValue, {"Predicted Readmission Rate"}),
+				  #"Replaced value 5" = Table.ReplaceValue(#"Replaced value 4", "N/A", null, Replacer.ReplaceValue, {"Expected Readmission Rate"}),
+				  #"Changed column type 3" = Table.TransformColumnTypes(#"Replaced value 5", {{"Excess Readmission Ratio", type number}, {"Predicted Readmission Rate", type number}, {"Expected Readmission Rate", type number}})
+				in
+				  #"Changed column type 3"
+
+	annotation PBI_ResultType = Table
+

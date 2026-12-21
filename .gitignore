@@ -1,0 +1,6 @@
+# Power BI files that belong to this computer only
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Old single-file version of the report
+*.pbix

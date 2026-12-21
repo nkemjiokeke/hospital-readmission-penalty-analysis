@@ -1,0 +1,47 @@
+table Hospital
+	lineageTag: e38e4f33-ccd6-45c6-a88e-008a86f5fd3d
+
+	column 'Facility Name'
+		dataType: string
+		lineageTag: 8e7a0bfc-ddfb-4d94-ad49-9cb8ddeffad3
+		summarizeBy: none
+		sourceColumn: Facility Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Facility ID'
+		dataType: string
+		lineageTag: 51c04e73-c78f-498b-9046-fd00f485f4ba
+		summarizeBy: none
+		sourceColumn: Facility ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 612fb3e1-8d5d-4274-9084-3fcd6fdd458d
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Label'
+		dataType: string
+		lineageTag: 116f8602-4256-4421-9427-8f34d60679cd
+		summarizeBy: none
+		sourceColumn: Hospital Label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Hospital = m
+		mode: import
+		source =
+				let
+				  Source = Readmissions,
+				  #"Choose columns" = Table.SelectColumns(Source, {"Facility Name", "Facility ID", "State"}),
+				  #"Removed duplicates" = Table.Distinct(#"Choose columns", {"Facility ID"}),
+				  #"Added custom" = Table.AddColumn(#"Removed duplicates", "Hospital Label", each [Facility Name] & " (" & [Facility ID] & ")"),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Added custom", {{"Hospital Label", type text}})
+				in
+				  #"Changed column type 2"
+

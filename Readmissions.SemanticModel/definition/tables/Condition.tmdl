@@ -1,0 +1,27 @@
+table Condition
+	lineageTag: e07e2d70-93e3-4f00-997b-1776036d8080
+
+	column 'Measure Name'
+		dataType: string
+		lineageTag: 47d4656d-dabe-4dab-a3fd-4c56a17bdca3
+		summarizeBy: none
+		sourceColumn: Measure Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Condition
+		dataType: string
+		lineageTag: 35be0216-35f0-4d8b-98e4-4b8e055f18b7
+		summarizeBy: none
+		sourceColumn: Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Condition = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Xc1BCsMgFATQq4jrCIWewDSmhpBU7DK4+IRPkSZGjC5y+9KFpWY3MG+YaaJa8GZg1wvjQ8ek1opWVCKESHiMML+pqf7Qjdf3rOrDw76TZwovDMfJPVST3TeXrWzLpxbskgKeUKdYPwrxo9aTLZDeIRKNfoEZV3SxHKkxc+UwrZuzQI35AA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Measure Name" = _t, Condition = _t])
+				in
+				  Source
+

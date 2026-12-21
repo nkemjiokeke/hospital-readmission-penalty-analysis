@@ -1,0 +1,8 @@
+relationship AutoDetected_9ab12910-7b44-47b2-9e95-e8619d41a538
+	fromColumn: Readmissions.'Measure Name'
+	toColumn: Condition.'Measure Name'
+
+relationship AutoDetected_cac6e1d0-6fbd-41db-9bc2-3a2f7495d5d1
+	fromColumn: Readmissions.'Facility ID'
+	toColumn: Hospital.'Facility ID'
+
