@@ -5,8 +5,8 @@
     "x": 13,
     "y": 201,
     "z": 5002,
-    "height": 287,
-    "width": 1237,
+    "height": 264,
+    "width": 1248,
     "tabOrder": 3001
   },
   "visual": {
@@ -32,6 +32,24 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ratio Colour"
+                }
+              },
+              "queryRef": "_Measures.Ratio Colour",
+              "nativeQueryRef": "Ratio Colour"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -42,11 +60,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Average Ratio"
+                  "Property": "Hospital Ratio"
                 }
               },
-              "queryRef": "Readmissions.Average Ratio",
-              "nativeQueryRef": "Average Ratio"
+              "queryRef": "_Measures.Hospital Ratio",
+              "nativeQueryRef": "Hospital Ratio"
             }
           ]
         }
@@ -61,7 +79,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Average Ratio"
+                "Property": "Hospital Ratio"
               }
             },
             "direction": "Descending"
@@ -115,7 +133,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'X-Axis Constant Line 1'"
+                  "Value": "'Expected (1.0)'"
                 }
               }
             },
@@ -150,7 +168,7 @@
             "dataLabelText": {
               "expr": {
                 "Literal": {
-                  "Value": "'ValueAndName'"
+                  "Value": "'Name'"
                 }
               }
             },
@@ -167,6 +185,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'under'"
+                }
+              }
             }
           },
           "selector": {
@@ -181,8 +206,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Readmission ratio by condition'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Profile Title"
                 }
               }
             }

@@ -11,7 +11,7 @@ table _Measures
 		displayFolder: Core
 		lineageTag: 2bdad3da-d4cf-46b7-8f91-10abc916f717
 
-	measure 'Ratio Colour' = SWITCH(TRUE(),[Average Ratio] < 1 , "2E7D32", [Average Ratio] <= 1.05, "#F9A825", "#C62828")
+	measure 'Ratio Colour' = SWITCH(TRUE(),[Average Ratio] < 1 , "#2E7D32", [Average Ratio] <= 1.05, "#F9A825", "#C62828")
 		displayFolder: Formatting
 		lineageTag: 3c9d5bf8-54d6-4571-91f3-cea4eace392c
 
@@ -39,6 +39,16 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Hospital Ratio' = IF(HASONEVALUE(Hospital[Facility ID]),[Average Ratio])
+		displayFolder: Core
+		lineageTag: f162311a-b0cb-40e3-90fd-b2cc70425a93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profile Title' = IF(HASONEVALUE(Hospital[Facility ID]), "Readmission ratio by condition: " & SELECTEDVALUE(Hospital[Hospital Label]), "Pick a hospital above to see its profile")
+		displayFolder: Core
+		lineageTag: ecd29801-fed2-42ad-aabb-2f95683993fa
+
 	partition _Measures = m
 		mode: import
 		source =
@@ -47,6 +57,4 @@ table _Measures
 				    #"Removed Columns" = Table.RemoveColumns(Source,{"_Table_Measures"})
 				in
 				  #"Removed Columns"
-
-	changedProperty = Name
 
