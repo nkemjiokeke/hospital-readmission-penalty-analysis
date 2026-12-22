@@ -9,13 +9,14 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Readmissions","Condition","Hospital","ProjectFolder"]
+annotation PBI_QueryOrder = ["Readmissions","Condition","Hospital","ProjectFolder","_Measures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Readmissions
 ref table Condition
 ref table Hospital
+ref table _Measures
 
 ref cultureInfo en-GB
 

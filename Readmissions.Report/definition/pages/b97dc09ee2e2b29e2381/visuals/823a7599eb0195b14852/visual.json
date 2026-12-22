@@ -141,6 +141,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "Condition",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   },
   "parentGroupName": "e21101222bdac0050740"

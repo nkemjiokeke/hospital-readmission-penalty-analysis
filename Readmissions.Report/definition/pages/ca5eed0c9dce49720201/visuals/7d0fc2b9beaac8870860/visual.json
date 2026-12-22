@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "073719e09038ca00b4cc",
+  "name": "7d0fc2b9beaac8870860",
   "position": {
-    "x": 817,
-    "y": 2,
-    "z": 0,
+    "x": 852.5,
+    "y": 2.5,
+    "z": 5000,
     "height": 67,
     "width": 192,
-    "tabOrder": 0
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Hospital"
+                      "Entity": "Condition"
                     }
                   },
-                  "Property": "State"
+                  "Property": "Condition"
                 }
               },
-              "queryRef": "Hospital.State",
-              "nativeQueryRef": "State",
+              "queryRef": "Condition.Condition",
+              "nativeQueryRef": "Condition",
               "active": true
             }
           ]
@@ -71,13 +71,6 @@
                 }
               }
             },
-            "textSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
             "fontFamily": {
               "expr": {
                 "Literal": {
@@ -102,6 +95,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -136,10 +142,11 @@
       ]
     },
     "syncGroup": {
-      "groupName": "State",
+      "groupName": "Condition",
       "fieldChanges": true,
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
-  }
+  },
+  "parentGroupName": "ee468034cc845901150b"
 }

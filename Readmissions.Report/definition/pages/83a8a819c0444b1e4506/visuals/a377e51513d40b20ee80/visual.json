@@ -34,7 +34,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readmissions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Average Ratio"
@@ -48,7 +48,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readmissions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Scored Results"
@@ -62,7 +62,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readmissions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Worse Than Expected"
@@ -76,7 +76,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readmissions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "% Worse Than Expected"
@@ -95,7 +95,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Readmissions"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Worse Than Expected"
@@ -182,7 +182,7 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Readmissions"
+                          "Entity": "_Measures"
                         }
                       },
                       "Property": "Bar Colour"

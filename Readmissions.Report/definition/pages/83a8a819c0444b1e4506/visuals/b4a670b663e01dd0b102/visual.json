@@ -20,7 +20,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readmissions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Worse Than Expected"

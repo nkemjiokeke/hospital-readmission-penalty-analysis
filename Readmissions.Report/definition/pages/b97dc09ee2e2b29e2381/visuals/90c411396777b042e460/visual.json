@@ -57,7 +57,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readmissions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Scored Results"
@@ -76,7 +76,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Readmissions"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Scored Results"

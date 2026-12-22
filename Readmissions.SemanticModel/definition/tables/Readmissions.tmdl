@@ -1,33 +1,6 @@
 table Readmissions
 	lineageTag: 48c13956-a633-416e-9d75-809ee9859ab9
 
-	measure 'Scored Results' = COUNT(Readmissions[Excess Readmission Ratio])
-		formatString: #,0
-		lineageTag: cee8297c-0760-4776-a6be-5cc05c4ba703
-
-	measure 'Worse Than Expected' = CALCULATE([Scored Results], Readmissions[Excess Readmission Ratio] > 1 )
-		formatString: #,0
-		lineageTag: 8d63df0e-3fde-4d36-a144-d24b956a080e
-
-	measure '% Worse Than Expected' = DIVIDE([Worse Than Expected],[Scored Results])
-		formatString: 0.0%;-0.0%;0.0%
-		lineageTag: 740ae2ad-23b6-4992-b624-c1e583993879
-
-	measure 'Average Ratio' = AVERAGE(Readmissions[Excess Readmission Ratio])
-		formatString: 0.000
-		lineageTag: 2bdad3da-d4cf-46b7-8f91-10abc916f717
-
-	measure 'National % Worse' = CALCULATE([% Worse Than Expected],REMOVEFILTERS(Hospital))
-		lineageTag: 53717b36-f3a1-4b01-8774-2f32b9e4f744
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Bar Colour' = IF([% Worse Than Expected] > [National % Worse], "#C62828", "#2E7D32")
-		lineageTag: d1f7f58b-f0e4-4823-b840-edd525ab8a8e
-
-	measure 'State Subtitle' = "Each bar is one state. The line is the national figure of " & FORMAT([National % Worse], "0.0%") & ". States with few hospitals swing the most."
-		lineageTag: 85ebe5dd-4cc7-4ff0-9100-859fdd342171
-
 	column 'Facility Name'
 		dataType: string
 		isHidden

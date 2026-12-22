@@ -48,7 +48,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readmissions"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Average Ratio"
@@ -67,7 +67,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Readmissions"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Average Ratio"
@@ -380,6 +380,11 @@
                         "Name": "r",
                         "Entity": "Readmissions",
                         "Type": 0
+                      },
+                      {
+                        "Name": "_",
+                        "Entity": "_Measures",
+                        "Type": 0
                       }
                     ],
                     "Select": [
@@ -402,7 +407,7 @@
                           "Measure": {
                             "Expression": {
                               "SourceRef": {
-                                "Source": "r"
+                                "Source": "_"
                               }
                             },
                             "Property": "Average Ratio"
