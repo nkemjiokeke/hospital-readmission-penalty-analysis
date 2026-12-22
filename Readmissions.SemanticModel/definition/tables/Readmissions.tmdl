@@ -14,7 +14,7 @@ table Readmissions
 		lineageTag: 740ae2ad-23b6-4992-b624-c1e583993879
 
 	measure 'Average Ratio' = AVERAGE(Readmissions[Excess Readmission Ratio])
-		formatString: 0.0000
+		formatString: 0.000
 		lineageTag: 2bdad3da-d4cf-46b7-8f91-10abc916f717
 
 	column 'Facility Name'
@@ -89,6 +89,8 @@ table Readmissions
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Readmissions","TableItemName":"Excess Readmission Ratio (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
 	column 'Predicted Readmission Rate'
 		dataType: double
 		lineageTag: 67d0d1d3-fe8b-464c-963e-234d3406bc80
@@ -139,6 +141,70 @@ table Readmissions
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Excess Readmission Ratio (bins)' =
+			IF(
+				ISBLANK('Readmissions'[Excess Readmission Ratio]),
+				BLANK(),
+				IF(
+					'Readmissions'[Excess Readmission Ratio] >= 0,
+					ROUNDDOWN('Readmissions'[Excess Readmission Ratio] / 0.05, 0) * 0.05,
+					ROUNDUP('Readmissions'[Excess Readmission Ratio] / 0.05, 0) * 0.05
+				)
+			)
+		lineageTag: 22488639-0e17-4db4-a007-0e14f863b006
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Readmissions"
+				          }
+				        },
+				        "Property": "Excess Readmission Ratio"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 0.05,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"r","Entity":"Readmissions"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"r"}},"Property":"Excess Readmission Ratio"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"r"}},"Property":"Excess Readmission Ratio"}},"Size":0.05}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital and Condition' = RELATED(Hospital[Hospital Label]) & " | " & RELATED('Condition'[Condition])
+		lineageTag: 6880ab9a-7b72-4186-8deb-c75196842871
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Band' = SWITCH(TRUE(),ISBLANK(Readmissions[Excess Readmission Ratio]),BLANK(), Readmissions[Excess Readmission Ratio] < 1, "Better than expected", Readmissions[Excess Readmission Ratio] <= 1.05, "Slightly worse","Clearly worse")
+		lineageTag: f548999d-3587-4b3d-8ad5-ca7a7ce6d1e0
+		summarizeBy: none
+		sortByColumn: 'Status Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Order' = SWITCH(TRUE(),ISBLANK(Readmissions[Excess Readmission Ratio]),BLANK(), Readmissions[Excess Readmission Ratio] < 1,1, Readmissions[Excess Readmission Ratio] <= 1.05, 2,3)
+		formatString: 0
+		lineageTag: 42651097-6d7e-41b1-992a-a89162ed8240
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
 
 	partition Readmissions = m
 		mode: import
