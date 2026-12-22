@@ -1,0 +1,41 @@
+{
+  "name": "Enterprise Deep Blue",
+  "dataColors": ["#1F4E79", "#2E86AB", "#6B7280", "#8FB3D9", "#1F6F8B", "#A9B1BC", "#2E7D32", "#C62828"],
+  "background": "#FFFFFF",
+  "foreground": "#333333",
+  "tableAccent": "#1F4E79",
+  "good": "#2E7D32",
+  "neutral": "#F9A825",
+  "bad": "#C62828",
+  "maximum": "#1F4E79",
+  "center": "#F7F8FA",
+  "minimum": "#C62828",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#333333" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#333333" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#333333" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#333333" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E1E4E8" } }, "radius": 4 }],
+        "padding": [{ "top": 8, "bottom": 8, "left": 8, "right": 8 }],
+        "dropShadow": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F7F8FA" } }, "transparency": 0 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "show": true, "fontColor": { "solid": { "color": "#6B7280" } }, "fontFamily": "Segoe UI Semibold", "textSize": 8 }],
+        "items": [{ "fontColor": { "solid": { "color": "#333333" } }, "fontFamily": "Segoe UI", "textSize": 10, "outline": "Frame", "outlineColor": { "solid": { "color": "#C9CED6" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#C9CED6" } }, "radius": 2 }]
+      }
+    }
+  }
+}
