@@ -5,7 +5,7 @@
     "x": 16,
     "y": 478,
     "z": 0,
-    "height": 233,
+    "height": 209,
     "width": 614,
     "tabOrder": 0
   },
@@ -453,6 +453,34 @@
             }
           ]
         }
+      },
+      {
+        "name": "cfa2447082c54c194eb3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Average Ratio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b0e411a63d04140076ec",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Hospital"
+              }
+            },
+            "Property": "State"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

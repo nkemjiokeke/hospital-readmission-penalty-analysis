@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "8094c90db761d50302ee",
+  "position": {
+    "x": 17,
+    "y": 687,
+    "z": 5001,
+    "height": 33,
+    "width": 1245,
+    "tabOrder": 5001
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Note: Maryland hospitals receive ratios and are included here, but CMS exempts them from the program's payment reductions under an agreement with the state. Source: CMS Hospital Readmissions Reduction Program, FY 2026 hospital file.",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
