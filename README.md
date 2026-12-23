@@ -4,7 +4,7 @@ A Power BI analysis of the CMS Hospital Readmissions Reduction Program (HRRP) fi
 
 ![National View](images/National_Tab.png)
 ![State-wide comaprison](images/State_Comparison.png)
-![Hospital_view](images/Hospital%20_Profile%20png.png)
+![Hospital_view](images/Hospital_Profile.png)
 
 ## Why I built this
 
@@ -50,7 +50,7 @@ The data is the CMS Hospital Readmissions Reduction Program hospital file for FY
 - **Small numbers swing.** A ratio built on few patients moves further by chance, and the file gives no range of uncertainty. Read ratios for small hospitals, small states and hip or knee replacement with that in mind.
 - **Maryland is included but exempt.** Maryland hospitals receive ratios, but CMS exempts them from the payment cuts under an agreement with the state.
 - **Hospital names repeat.** 3,055 hospital IDs share 2,995 names, so every hospital is labelled with its name and CMS ID.
-- **The data does not update.** The report is fixed on the FY 2026 file as the constant changes from the source file means that changes to the numbers can distort the analysis
+- **The data does not update.** The report is fixed on the FY 2026 file and does not refresh when CMS publishes new data
 
 ## How it is built
 
@@ -90,8 +90,9 @@ Each lookup table filters the fact table in one direction only. All measures liv
 
 1. Install Power BI Desktop.
 2. Download this repository. Either click Code > Download ZIP on this page and unzip it, or run:
-
+```
     git clone https://github.com/nkemjiokeke/hospital-readmission-penalty-analysis.git 
+```
 3. Open Readmissions.pbip in Power BI Desktop.
 4. Point the report at your copy of the data. Go to Home > Transform data > Edit parameters, and set ProjectFolder to the full path of the folder you downloaded, ending with a backslash. For example: C:\Users\yourname\Downloads\hospital-readmission-penalty-analysis\
 5. Click Apply changes. The report loads the CSV from the data\raw folder and all three pages fill in.
